@@ -1,0 +1,201 @@
+# ==========================================
+# PYTHON
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+
+# ==========================================
+# DJANGO
+# ==========================================
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+static_root/
+.DS_Store
+
+# Django migrations:
+# Keep migration files tracked!
+# migrations/__pycache__/
+
+# ==========================================
+# ENVIRONMENT VARIABLES & SECRETS
+# ==========================================
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+*.pem
+*.key
+secrets/
+credentials/
+service-account*.json
+
+# ==========================================
+# PYTHON VIRTUAL ENVIRONMENTS
+# ==========================================
+venv/
+env/
+ENV/
+.venv/
+.python-version
+
+# ==========================================
+# CELERY & CELERY BEAT
+# ==========================================
+celerybeat-schedule
+celerybeat-schedule.*
+celerybeat.pid
+celerybeat.log
+celerybeat.db
+celerybeat.db-shm
+celerybeat.db-wal
+
+# ==========================================
+# REDIS
+# ==========================================
+dump.rdb
+appendonly.aof
+redis-data/
+
+# ==========================================
+# NODE.JS & REACT
+# ==========================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+.npm/
+.eslintcache
+.stylelintcache
+*.tsbuildinfo
+
+# ==========================================
+# REACT BUILD OUTPUT
+# ==========================================
+build/
+dist/
+out/
+.next/
+.nuxt/
+.vuepress/dist/
+.vite/
+coverage/
+
+# ==========================================
+# FRONTEND ENVIRONMENT VARIABLES
+# ==========================================
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# ==========================================
+# PACKAGE MANAGERS
+# ==========================================
+.npmrc.local
+.yarn/
+.pnp.*
+.pnpm-store/
+
+# Keep lock files tracked:
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
+
+# ==========================================
+# DOCKER
+# ==========================================
+.docker/
+docker-compose.override.yml
+
+# ==========================================
+# LOGS & TEMPORARY FILES
+# ==========================================
+logs/
+*.log.*
+*.tmp
+*.temp
+*.swp
+*.swo
+*.bak
+*.orig
+*.old
+tmp/
+temp/
+
+# ==========================================
+# IDEs & EDITORS
+# ==========================================
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+*.code-workspace
+.project
+.classpath
+.settings/
+
+# ==========================================
+# JUPYTER NOTEBOOKS
+# ==========================================
+.ipynb_checkpoints/
+
+# ==========================================
+# OPERATING SYSTEM FILES
+# ==========================================
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+Thumbs.db:encryptable
+Desktop.ini
+$RECYCLE.BIN/
+.Trashes/
+._*
+
+# ==========================================
+# TESTING & DEBUGGING
+# ==========================================
+.pytest_cache/
+.coverage
+coverage/
+htmlcov/
+test-results/
+playwright-report/
+playwright/.cache/
+
+# ==========================================
+# CELERY WORKERS & TASK RESULTS
+# ==========================================
+celerybeat.pid
+celerybeat-schedule
+celerybeat-schedule.db
