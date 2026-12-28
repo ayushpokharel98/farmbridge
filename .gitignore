@@ -199,3 +199,7 @@ playwright/.cache/
 celerybeat.pid
 celerybeat-schedule
 celerybeat-schedule.db
+
+
+secrets/
+*.pem

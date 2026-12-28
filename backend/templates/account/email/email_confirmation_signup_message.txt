@@ -1,0 +1,11 @@
+Welcome to FarmBridge{% if user.first_name %}, {{ user.first_name }}{% endif %}!
+
+Please confirm your email address to activate your FarmBridge account by opening the link below:
+
+{{ activate_url }}
+
+This verification link expires in 24 hours. After that, you can request a new link from the FarmBridge sign-in page.
+
+If you did not create a FarmBridge account, you can safely ignore this email.
+
+- The FarmBridge Team

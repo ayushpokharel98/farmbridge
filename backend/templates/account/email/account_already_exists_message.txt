@@ -1,0 +1,9 @@
+Hello,
+
+Someone attempted to sign up for FarmBridge using this email address, which already has an account.
+
+If this was you, sign in with your existing password or use the Forgot Password page to reset it.
+
+If this was not you, you can safely ignore this email.
+
+- The FarmBridge Team

@@ -1,1 +1,141 @@
+/* frontend/src/index.css */
 @import "tailwindcss";
+@import "./styles/tokens.css";
+
+/* Enable class & data-attribute dark mode switching */
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+/* Map CSS custom properties to Tailwind v4 semantic utilities */
+@theme inline {
+  /* Brand */
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-active: var(--primary-active);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-accent-subtle-foreground: var(--accent-subtle-foreground);
+
+  /* Surfaces */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-surface-secondary: var(--surface-secondary);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  /* Borders */
+  --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-divider: var(--divider);
+
+  /* Interactive */
+  --color-btn-primary-bg: var(--btn-primary-bg);
+  --color-btn-primary-hover: var(--btn-primary-hover);
+  --color-btn-primary-active: var(--btn-primary-active);
+  --color-btn-primary-fg: var(--btn-primary-fg);
+  --color-btn-secondary-bg: var(--btn-secondary-bg);
+  --color-btn-secondary-hover: var(--btn-secondary-hover);
+  --color-btn-secondary-fg: var(--btn-secondary-fg);
+  --color-btn-outline-bg: var(--btn-outline-bg);
+  --color-btn-outline-border: var(--btn-outline-border);
+  --color-btn-outline-hover: var(--btn-outline-hover);
+  --color-btn-outline-fg: var(--btn-outline-fg);
+  --color-btn-ghost-bg: var(--btn-ghost-bg);
+  --color-btn-ghost-hover: var(--btn-ghost-hover);
+  --color-btn-ghost-fg: var(--btn-ghost-fg);
+  --color-input-bg: var(--input-bg);
+  --color-input-border: var(--input-border);
+  --color-input-placeholder: var(--input-placeholder);
+  --color-disabled-bg: var(--disabled-bg);
+  --color-disabled-fg: var(--disabled-fg);
+  --color-ring: var(--ring);
+  --color-ring-offset: var(--ring-offset);
+  --color-selection-bg: var(--selection-bg);
+  --color-selection-fg: var(--selection-fg);
+
+  /* Feedback & Status */
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-success-fg: var(--success-fg);
+
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-warning-fg: var(--warning-fg);
+
+  --color-error: var(--error);
+  --color-error-bg: var(--error-bg);
+  --color-error-fg: var(--error-fg);
+  --color-error-solid-fg: var(--error-solid-fg);
+
+  --color-info: var(--info);
+  --color-info-bg: var(--info-bg);
+  --color-info-fg: var(--info-fg);
+
+  /* Data Visualization */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+  --color-trend-positive: var(--trend-positive);
+  --color-trend-negative: var(--trend-negative);
+  --color-trend-neutral: var(--trend-neutral);
+
+  /* Agricultural Domain */
+  --color-agri-crop-health: var(--agri-crop-health);
+  --color-agri-crop-health-bg: var(--agri-crop-health-bg);
+  --color-agri-crop-health-fg: var(--agri-crop-health-fg);
+
+  --color-agri-soil: var(--agri-soil);
+  --color-agri-soil-bg: var(--agri-soil-bg);
+  --color-agri-soil-fg: var(--agri-soil-fg);
+
+  --color-agri-weather: var(--agri-weather);
+  --color-agri-weather-bg: var(--agri-weather-bg);
+  --color-agri-weather-fg: var(--agri-weather-fg);
+
+  --color-agri-harvest: var(--agri-harvest);
+  --color-agri-harvest-bg: var(--agri-harvest-bg);
+  --color-agri-harvest-fg: var(--agri-harvest-fg);
+
+  --color-agri-availability: var(--agri-availability);
+  --color-agri-availability-bg: var(--agri-availability-bg);
+  --color-agri-availability-fg: var(--agri-availability-fg);
+
+  --color-agri-order-status: var(--agri-order-status);
+  --color-agri-order-status-bg: var(--agri-order-status-bg);
+  --color-agri-order-status-fg: var(--agri-order-status-fg);
+
+  /* Shadows */
+  --shadow-card: var(--shadow-card);
+  --shadow-popover: var(--shadow-popover);
+}
+
+/* Global base defaults */
+@layer base {
+  html,
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--selection-bg);
+    color: var(--selection-fg);
+  }
+}

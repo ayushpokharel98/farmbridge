@@ -1,0 +1,231 @@
+/* frontend/src/styles/tokens.css */
+
+/* ==========================================================================
+   1. LIGHT MODE — "Limestone & Cypress" (Default)
+   ========================================================================== */
+:root {
+  color-scheme: light;
+
+  /* --- Brand --- */
+  --primary: #234F3A;
+  --primary-hover: #1B3F2E;
+  --primary-active: #143123;
+  --primary-foreground: #FBFBF9;
+
+  --secondary: #E6ECE8;
+  --secondary-hover: #D8E3DC;
+  --secondary-foreground: #1E3A2B;
+
+  --accent: #9A5415;
+  --accent-hover: #824610;
+  --accent-foreground: #FFFFFF;
+  --accent-subtle: #F7EBDC;
+  --accent-subtle-foreground: #7A400D;
+
+  /* --- Backgrounds & Surfaces --- */
+  --background: #F7F6F2;
+  --foreground: #1C211E;
+
+  --card: #FFFFFF;
+  --card-foreground: #1C211E;
+
+  --popover: #FFFFFF;
+  --popover-foreground: #1C211E;
+
+  --surface-secondary: #EFECE5;
+  --muted: #E8E4DB;
+  --muted-foreground: #57605A;
+
+  /* --- Borders & Dividers --- */
+  --border: #D8D3C8;
+  --border-subtle: #E8E4DB;
+  --border-strong: #8E887B;
+  --divider: #E4E0D6;
+
+  /* --- Interactive Elements --- */
+  --btn-primary-bg: var(--primary);
+  --btn-primary-hover: var(--primary-hover);
+  --btn-primary-active: var(--primary-active);
+  --btn-primary-fg: var(--primary-foreground);
+
+  --btn-secondary-bg: var(--secondary);
+  --btn-secondary-hover: var(--secondary-hover);
+  --btn-secondary-fg: var(--secondary-foreground);
+
+  --btn-outline-bg: var(--card);
+  --btn-outline-border: var(--border-strong);
+  --btn-outline-hover: var(--surface-secondary);
+  --btn-outline-fg: var(--foreground);
+
+  --btn-ghost-bg: transparent;
+  --btn-ghost-hover: var(--muted);
+  --btn-ghost-fg: var(--foreground);
+
+  --disabled-bg: #ECEAE3;
+  --disabled-fg: #8A8F8B;
+
+  --ring: #234F3A;
+  --ring-offset: #F7F6F2;
+
+  --input-bg: #FFFFFF;
+  --input-border: #8E887B;
+  --input-placeholder: #666E69;
+
+  --selection-bg: #D4E4DA;
+  --selection-fg: #143123;
+
+  /* --- Feedback & Status --- */
+  --success: #1F6B45;
+  --success-bg: #E7F3EC;
+  --success-fg: #165234;
+
+  --warning: #945611;
+  --warning-bg: #FBF1E0;
+  --warning-fg: #78440B;
+
+  --error: #B3352B;
+  --error-bg: #FCECEB;
+  --error-fg: #8E251D;
+  --error-solid-fg: #FFFFFF;
+
+  --info: #255D7E;
+  --info-bg: #E8F2F8;
+  --info-fg: #1C4964;
+
+  /* --- Data Visualization --- */
+  --chart-1: #234F3A;
+  --chart-2: #B0661A;
+  --chart-3: #2B688A;
+  --chart-4: #A84839;
+  --chart-5: #6E4F78;
+  --chart-6: #5B6E32;
+
+  --trend-positive: var(--success);
+  --trend-negative: var(--error);
+  --trend-neutral: var(--muted-foreground);
+
+  /* --- Agricultural Domain Indicators --- */
+  --agri-crop-health: var(--success);
+  --agri-crop-health-bg: var(--success-bg);
+  --agri-crop-health-fg: var(--success-fg);
+
+  --agri-soil: #6E4C32;
+  --agri-soil-bg: #F2EAE3;
+  --agri-soil-fg: #583B26;
+
+  --agri-weather: var(--info);
+  --agri-weather-bg: var(--info-bg);
+  --agri-weather-fg: var(--info-fg);
+
+  --agri-harvest: var(--accent);
+  --agri-harvest-bg: var(--accent-subtle);
+  --agri-harvest-fg: var(--accent-subtle-foreground);
+
+  --agri-availability: var(--primary);
+  --agri-availability-bg: var(--secondary);
+  --agri-availability-fg: var(--secondary-foreground);
+
+  --agri-order-status: var(--info);
+  --agri-order-status-bg: var(--info-bg);
+  --agri-order-status-fg: var(--info-fg);
+
+  /* --- Subtle Elevation (Non-Decorative) --- */
+  --shadow-card: 0 1px 2px 0 rgb(28 33 30 / 0.04);
+  --shadow-popover: 0 8px 24px -4px rgb(28 33 30 / 0.10), 0 2px 6px -2px rgb(28 33 30 / 0.05);
+}
+
+/* ==========================================================================
+   2. DARK MODE — "Loam & Pine"
+   ========================================================================== */
+:root.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* --- Brand --- */
+  --primary: #63B58B;
+  --primary-hover: #75C39B;
+  --primary-active: #51A279;
+  --primary-foreground: #0C1A13;
+
+  --secondary: #232F29;
+  --secondary-hover: #2C3B33;
+  --secondary-foreground: #D8E5DD;
+
+  --accent: #DEA054;
+  --accent-hover: #E7B06B;
+  --accent-foreground: #1F1406;
+  --accent-subtle: #2E2315;
+  --accent-subtle-foreground: #EAB674;
+
+  /* --- Backgrounds & Surfaces --- */
+  --background: #111513;
+  --foreground: #F1F0EB;
+
+  --card: #1A201D;
+  --card-foreground: #F1F0EB;
+
+  --popover: #222A26;
+  --popover-foreground: #F1F0EB;
+
+  --surface-secondary: #151A17;
+  --muted: #242C27;
+  --muted-foreground: #A1ABA4;
+
+  /* --- Borders & Dividers --- */
+  --border: #2F3833;
+  --border-subtle: #232A26;
+  --border-strong: #6B7870;
+  --divider: #262E29;
+
+  /* --- Interactive Elements --- */
+  --btn-outline-bg: transparent;
+  --btn-outline-hover: var(--muted);
+
+  --disabled-bg: #1D2420;
+  --disabled-fg: #616B65;
+
+  --ring: #63B58B;
+  --ring-offset: #111513;
+
+  --input-bg: #151A17;
+  --input-border: #6B7870;
+  --input-placeholder: #8E9992;
+
+  --selection-bg: #244535;
+  --selection-fg: #EBF5EF;
+
+  /* --- Feedback & Status --- */
+  --success: #68BF90;
+  --success-bg: #162B20;
+  --success-fg: #85D1A8;
+
+  --warning: #E3A956;
+  --warning-bg: #2D2314;
+  --warning-fg: #EDBD77;
+
+  --error: #E6766C;
+  --error-bg: #311A18;
+  --error-fg: #F0968E;
+  --error-solid-fg: #1B0A09;
+
+  --info: #6EB0D8;
+  --info-bg: #152631;
+  --info-fg: #8FC4E4;
+
+  /* --- Data Visualization --- */
+  --chart-1: #63B58B;
+  --chart-2: #E0A152;
+  --chart-3: #69ACD2;
+  --chart-4: #DC7E6E;
+  --chart-5: #B491C2;
+  --chart-6: #9FB66E;
+
+  /* --- Agricultural Domain Indicators --- */
+  --agri-soil: #C69D7B;
+  --agri-soil-bg: #292019;
+  --agri-soil-fg: #D9B79A;
+
+  /* --- Subtle Elevation --- */
+  --shadow-card: 0 1px 2px 0 rgb(0 0 0 / 0.28);
+  --shadow-popover: 0 10px 28px -4px rgb(0 0 0 / 0.45), 0 2px 8px -2px rgb(0 0 0 / 0.30);
+}

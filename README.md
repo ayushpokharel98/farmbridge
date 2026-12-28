@@ -1,14 +1,15 @@
 # FarmBridge
 
-Initial infrastructure and boilerplate setup for **FarmBridge** — a future B2B agricultural marketplace starting in Pokhara, Nepal.
+**FarmBridge** is a B2B agricultural marketplace for Nepal, starting in Pokhara (Gandaki Province).
 
-This repository currently contains only the development environment and project foundation (no domain apps, business models, auth, or marketplace features yet).
+This repository now includes the production-grade **authentication and account management foundation** built on `django-allauth[headless]` (App client with RS256 JWTs), custom email-only identity, separate personal profiles, Redis-backed rate limiting, Celery asynchronous email delivery, RustFS avatar storage, and a React 19 + TypeScript frontend powered by TanStack Query, React Hook Form, and Zod.
 
 ## Technology Stack
 
-- **Frontend:** React 19 (with React Compiler auto-memoization via `babel-plugin-react-compiler`), TypeScript, Vite 6, Tailwind CSS v4, ESLint 9 (Node.js 26 LTS)
-- **Backend:** Python 3.15, Django 6.1, Django REST Framework, Psycopg 3, GeoDjango runtime dependencies (`binutils`, `gdal-bin`)
+- **Frontend:** React 19 (React Compiler), TypeScript, Vite 6, Tailwind CSS v4, React Router, TanStack Query, React Hook Form, Zod, Axios, Lucide React, Vitest + Testing Library
+- **Backend:** Python 3.15, Django 6.1, Django REST Framework, `django-allauth[headless,headless-spec]`, `django-phonenumber-field`, Pillow, `boto3`, Celery 5.7, Psycopg 3, GeoDjango
 - **Database:** PostgreSQL 18 with PostGIS 3.7 (`postgis/postgis:18-3.7`)
+- **Cache & Broker:** Redis 7 (`redis:7-alpine`, AOF persistence)
 - **Object Storage:** RustFS 1.1.0 (`rustfs/rustfs:1.1.0`, S3-compatible)
 - **Infrastructure:** Docker and Docker Compose with persistent named volumes
 
@@ -19,92 +20,92 @@ farmbridge/
 ├── backend/
 │   ├── config/
 │   │   ├── settings/
-│   │   │   ├── __init__.py
 │   │   │   ├── base.py
-│   │   │   └── development.py
-│   │   ├── __init__.py
-│   │   ├── asgi.py
+│   │   │   ├── development.py
+│   │   │   ├── production.py
+│   │   │   └── test.py
+│   │   ├── celery.py
 │   │   ├── urls.py
+│   │   ├── asgi.py
 │   │   └── wsgi.py
+│   ├── apps/
+│   │   ├── common/          # TimestampedModel, trusted IP helper, RustFS storage, image sanitizer
+│   │   ├── notifications/   # Decoupled email sender + idempotent Celery delivery task
+│   │   ├── users/           # CustomUser (UUID, email-only), Profile, selectors, services, DRF API
+│   │   └── authentication/  # Allauth adapters, signup form, permissions, throttles, signals
+│   ├── templates/account/email/  # Branded HTML + plain-text transactional email templates
+│   ├── generate_key.py      # RS256 keypair helper for local dev
 │   ├── manage.py
 │   ├── requirements.txt
-│   ├── Dockerfile
-│   └── .dockerignore
+│   └── Dockerfile
 ├── frontend/
 │   ├── src/
-│   │   ├── App.tsx
-│   │   ├── index.css
-│   │   ├── main.tsx
-│   │   └── vite-env.d.ts
-│   ├── public/
-│   │   └── favicon.svg
-│   ├── index.html
+│   │   ├── app/             # QueryClient, AppProviders, Router & route guards
+│   │   ├── components/      # Token-styled UI primitives & shared layouts
+│   │   ├── features/
+│   │   │   ├── auth/        # Allauth Headless API, schemas, hooks, pages, modals
+│   │   │   └── profile/     # Profile API, Nepal locations, avatar uploader, account settings
+│   │   ├── lib/http/        # Axios client, tokenStorage, single-flight refresh, error normalizer
+│   │   ├── styles/          # Limestone & Cypress / Loam & Pine design tokens
+│   │   └── test/            # Vitest setup
 │   ├── package.json
-│   ├── package-lock.json
-│   ├── tsconfig.json
 │   ├── vite.config.ts
-│   ├── eslint.config.js
-│   ├── Dockerfile
-│   └── .dockerignore
-├── infrastructure/
-│   └── rustfs/
-│       └── README.md
+│   └── vitest.config.ts
 ├── docs/
-│   └── README.md
+│   ├── README.md
+│   ├── AUTHENTICATION.md
+│   └── API_AUTH.md
+├── infrastructure/rustfs/README.md
 ├── .env.example
-├── .gitignore
-├── docker-compose.yml
-└── README.md
+└── docker-compose.yml
 ```
-
-## Prerequisites
-
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/) (with Docker Compose v2+)
-- Git
 
 ## Setup & Development Commands (Windows PowerShell)
 
-### 1. Create `.env` from `.env.example`
+### 1. Create `.env` and generate a local RS256 JWT key
 
 ```powershell
 Copy-Item .env.example .env
+python backend/generate_key.py
 ```
 
-Edit `.env` and fill in non-empty values for the required secrets:
-- `DJANGO_SECRET_KEY`
+Fill in required secrets in `.env`:
+- `DJANGO_SECRET_KEY` (use a random 50+ character string)
 - `POSTGRES_PASSWORD`
 - `RUSTFS_ACCESS_KEY`
 - `RUSTFS_SECRET_KEY`
 
-Never commit `.env`.
+Never commit `.env` or `backend/secrets/*.pem`.
 
 ### 2. Build and Start Services
 
 ```powershell
-# Build images
-docker compose build
-
-# Start all services
-docker compose up -d
-
-# View service status
+docker compose up -d --build
 docker compose ps
-
-# View logs
-docker compose logs -f
+docker compose logs -f backend celery
 ```
 
-### 3. Stop Services
+### 3. Apply Database Migrations & Create a Superuser
 
 ```powershell
-# Stop services (preserves persistent data volumes)
-docker compose down
-
-# Stop and remove containers and volumes
-docker compose down -v
+docker compose exec backend python manage.py migrate
+docker compose exec backend python manage.py createsuperuser
 ```
 
-> **Warning:** `docker compose down -v` permanently deletes persistent named volumes, including all PostgreSQL/PostGIS database data and RustFS object storage data.
+Create the private `farmbridge-media` bucket in the RustFS console at http://localhost:9001 (see [infrastructure/rustfs/README.md](infrastructure/rustfs/README.md)).
+
+### 4. Run Tests & Checks
+
+```powershell
+# Backend checks & tests (isolated test settings with in-memory RS256 key)
+docker compose exec backend python manage.py check
+docker compose exec backend python manage.py test --settings=config.settings.test -v 2
+
+# Frontend tests, lint, and production build
+npm --prefix frontend run test
+npm --prefix frontend run lint
+npm --prefix frontend run build
+```
 
 ## Service URLs
 
@@ -112,31 +113,17 @@ docker compose down -v
 | --- | --- | --- |
 | Frontend (Vite + React) | http://localhost:5173 | `http://frontend:5173` |
 | Backend API (Django) | http://localhost:8000 | `http://backend:8000` |
-| Backend Health Check | http://localhost:8000/api/health/ | `http://backend:8000/api/health/` |
+| Health Check | http://localhost:8000/api/health/ | `http://backend:8000/api/health/` |
+| Allauth Headless Config | http://localhost:8000/api/auth/app/v1/config | `http://backend:8000/api/auth/app/v1/config` |
+| Allauth OpenAPI Spec (DEBUG) | http://localhost:8000/api/auth/_allauth | — |
+| Django Admin | http://localhost:8000/admin/ | — |
 | PostgreSQL + PostGIS | `localhost:5432` | `db:5432` |
+| Redis | — (internal) | `redis:6379` |
 | RustFS S3 API | http://localhost:9000 | `http://rustfs:9000` |
 | RustFS Web Console | http://localhost:9001 | `http://rustfs:9001` |
 
-Vite proxies `/api` requests from the frontend to `http://backend:8000`.
+## Documentation
 
-## Accessing the RustFS Console
-
-1. Open http://localhost:9001 in your browser.
-2. Sign in with `RUSTFS_ACCESS_KEY` and `RUSTFS_SECRET_KEY` from `.env`.
-3. Create the initial private bucket `farmbridge-media`.
-
-See [infrastructure/rustfs/README.md](infrastructure/rustfs/README.md) for detailed RustFS configuration and AWS CLI instructions.
-
-## Checking PostgreSQL / PostGIS Connectivity
-
-```powershell
-# Verify PostGIS extension and version
-docker compose exec db psql -U farmbridge_user -d farmbridge -c "SELECT PostGIS_Full_Version();"
-
-# Verify Django system check and GeoDjango GEOS library
-docker compose exec backend python manage.py check
-docker compose exec backend python -c "from django.contrib.gis.geos import Point; print(Point(83.9856, 28.2096, srid=4326).wkt)"
-
-# Verify Django health endpoint
-Invoke-RestMethod http://localhost:8000/api/health/
-```
+- [docs/AUTHENTICATION.md](docs/AUTHENTICATION.md) — Identity architecture, RS256 JWT strategy, async email delivery, rate limits, RustFS avatars, and production deployment checklist.
+- [docs/API_AUTH.md](docs/API_AUTH.md) — Authentication & profile endpoint reference, error normalization, and throttling.
+- [infrastructure/rustfs/README.md](infrastructure/rustfs/README.md) — RustFS bucket setup and endpoints.

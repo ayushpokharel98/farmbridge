@@ -1,0 +1,11 @@
+Hello{% if user.first_name %} {{ user.first_name }}{% endif %},
+
+Please confirm this email address for your FarmBridge account by opening the link below:
+
+{{ activate_url }}
+
+This confirmation link expires in 24 hours.
+
+If you did not request this confirmation, you can safely ignore this email.
+
+- The FarmBridge Team

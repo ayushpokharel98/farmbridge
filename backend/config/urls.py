@@ -1,8 +1,9 @@
 """Root URL configuration for the FarmBridge project."""
 
+from django.contrib import admin
 from django.db import DatabaseError, connection
 from django.http import HttpRequest, JsonResponse
-from django.urls import path
+from django.urls import include, path
 
 
 def health_check(request: HttpRequest) -> JsonResponse:
@@ -32,5 +33,8 @@ def health_check(request: HttpRequest) -> JsonResponse:
 
 
 urlpatterns = [
+    path("admin/", admin.site.urls),
     path("api/health/", health_check, name="health-check"),
+    path("api/auth/", include("allauth.headless.urls")),
+    path("api/users/", include("apps.users.api.urls")),
 ]

@@ -1,0 +1,14 @@
+{% extends "account/email/base_email.html" %}
+
+{% block title %}FarmBridge account notice{% endblock %}
+{% block preheader %}An account already exists for this email address.{% endblock %}
+{% block heading %}You already have an account{% endblock %}
+
+{% block content %}
+<p class="text-muted" style="margin:0; font-family:'Segoe UI',Helvetica,Arial,sans-serif; font-size:15px; line-height:24px; color:#57605A; text-align:center;">
+  Someone attempted to create a new FarmBridge account using this email address. Since an account already exists, no duplicate account was created.
+</p>
+<p class="text-muted" style="margin:12px 0 0 0; font-family:'Segoe UI',Helvetica,Arial,sans-serif; font-size:15px; line-height:24px; color:#57605A; text-align:center;">
+  If this was you, sign in with your existing password or request a password reset from the login page.
+</p>
+{% endblock %}

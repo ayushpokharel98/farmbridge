@@ -1,0 +1,10 @@
+Hello,
+
+A password reset was requested for this email address, but no FarmBridge account is registered with it.
+
+If you would like to create an account, visit:
+{{ signup_url }}
+
+If you did not make this request, you can safely ignore this email.
+
+- The FarmBridge Team
