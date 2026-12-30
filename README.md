@@ -2,11 +2,11 @@
 
 **FarmBridge** is a B2B agricultural marketplace for Nepal, starting in Pokhara (Gandaki Province).
 
-This repository now includes the production-grade **authentication and account management foundation** built on `django-allauth[headless]` (App client with RS256 JWTs), custom email-only identity, separate personal profiles, Redis-backed rate limiting, Celery asynchronous email delivery, RustFS avatar storage, and a React 19 + TypeScript frontend powered by TanStack Query, React Hook Form, and Zod.
+This repository now includes the production-grade **authentication and account management foundation** (`django-allauth[headless]`, App client with RS256 JWTs, custom email-only identity, personal profiles, Redis-backed rate limiting, Celery async email delivery, RustFS storage) and **Phase 2: Farm & Buyer Workspaces with PostGIS pins** (Farm & Business Buyer workspaces, Individual Buyer profiles, team memberships & email invitations, private image-only verification badges reviewed in Django Admin, and a public Pokhara farms directory with Leaflet / OpenStreetMap).
 
 ## Technology Stack
 
-- **Frontend:** React 19 (React Compiler), TypeScript, Vite 6, Tailwind CSS v4, React Router, TanStack Query, React Hook Form, Zod, Axios, Lucide React, Vitest + Testing Library
+- **Frontend:** React 19 (React Compiler), TypeScript, Vite 6, Tailwind CSS v4, React Router, TanStack Query, React Hook Form, Zod, Axios, Leaflet, Lucide React, Vitest + Testing Library
 - **Backend:** Python 3.15, Django 6.1, Django REST Framework, `django-allauth[headless,headless-spec]`, `django-phonenumber-field`, Pillow, `boto3`, Celery 5.7, Psycopg 3, GeoDjango
 - **Database:** PostgreSQL 18 with PostGIS 3.7 (`postgis/postgis:18-3.7`)
 - **Cache & Broker:** Redis 7 (`redis:7-alpine`, AOF persistence)
@@ -32,8 +32,11 @@ farmbridge/
 │   │   ├── common/          # TimestampedModel, trusted IP helper, RustFS storage, image sanitizer
 │   │   ├── notifications/   # Decoupled email sender + idempotent Celery delivery task
 │   │   ├── users/           # CustomUser (UUID, email-only), Profile, selectors, services, DRF API
-│   │   └── authentication/  # Allauth adapters, signup form, permissions, throttles, signals
-│   ├── templates/account/email/  # Branded HTML + plain-text transactional email templates
+│   │   ├── authentication/  # Allauth adapters, signup form, permissions, throttles, signals
+│   │   └── workspaces/      # Farm/Business workspaces, Individual Buyer, PostGIS, invites, verification
+│   ├── templates/
+│   │   ├── account/email/   # Branded HTML + plain-text auth email templates
+│   │   └── workspaces/email/ # Branded invitation & verification email templates
 │   ├── generate_key.py      # RS256 keypair helper for local dev
 │   ├── manage.py
 │   ├── requirements.txt
@@ -44,7 +47,8 @@ farmbridge/
 │   │   ├── components/      # Token-styled UI primitives & shared layouts
 │   │   ├── features/
 │   │   │   ├── auth/        # Allauth Headless API, schemas, hooks, pages, modals
-│   │   │   └── profile/     # Profile API, Nepal locations, avatar uploader, account settings
+│   │   │   ├── profile/     # Profile API, Nepal locations, avatar uploader, account settings
+│   │   │   └── workspaces/  # Public farms directory, storefronts, workspace hub, team & verification
 │   │   ├── lib/http/        # Axios client, tokenStorage, single-flight refresh, error normalizer
 │   │   ├── styles/          # Limestone & Cypress / Loam & Pine design tokens
 │   │   └── test/            # Vitest setup
@@ -54,7 +58,8 @@ farmbridge/
 ├── docs/
 │   ├── README.md
 │   ├── AUTHENTICATION.md
-│   └── API_AUTH.md
+│   ├── API_AUTH.md
+│   └── WORKSPACES.md
 ├── infrastructure/rustfs/README.md
 ├── .env.example
 └── docker-compose.yml
@@ -126,4 +131,5 @@ npm --prefix frontend run build
 
 - [docs/AUTHENTICATION.md](docs/AUTHENTICATION.md) — Identity architecture, RS256 JWT strategy, async email delivery, rate limits, RustFS avatars, and production deployment checklist.
 - [docs/API_AUTH.md](docs/API_AUTH.md) — Authentication & profile endpoint reference, error normalization, and throttling.
+- [docs/WORKSPACES.md](docs/WORKSPACES.md) — Phase 2 Farm & Buyer Workspaces, PostGIS pin conventions, ownership caps, invitations, verification workflow, and privacy controls.
 - [infrastructure/rustfs/README.md](infrastructure/rustfs/README.md) — RustFS bucket setup and endpoints.

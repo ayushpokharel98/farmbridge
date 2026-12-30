@@ -1,0 +1,11 @@
+Hello{% if owner_first_name %} {{ owner_first_name }}{% endif %},
+
+We could not approve the verification documents submitted for "{{ workspace_name }}".
+
+Reason:
+{{ rejection_reason }}
+
+You can upload updated verification images at any time from your workspace settings:
+{{ workspaces_url }}
+
+- The FarmBridge Team

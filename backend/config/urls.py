@@ -37,4 +37,5 @@ urlpatterns = [
     path("api/health/", health_check, name="health-check"),
     path("api/auth/", include("allauth.headless.urls")),
     path("api/users/", include("apps.users.api.urls")),
+    path("api/workspaces/", include("apps.workspaces.api.urls")),
 ]

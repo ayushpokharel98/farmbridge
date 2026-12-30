@@ -1,0 +1,8 @@
+Hello{% if owner_first_name %} {{ owner_first_name }}{% endif %},
+
+Great news! Your verification documents for "{{ workspace_name }}" have been approved. Your workspace now displays the "{{ badge_label }}" badge on FarmBridge.
+
+Manage your workspace:
+{{ workspaces_url }}
+
+- The FarmBridge Team

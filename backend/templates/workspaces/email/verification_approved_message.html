@@ -1,0 +1,28 @@
+{% extends "account/email/base_email.html" %}
+
+{% block title %}Verification approved — FarmBridge{% endblock %}
+{% block preheader %}{{ workspace_name }} earned the {{ badge_label }} badge.{% endblock %}
+{% block heading %}{{ badge_label }} badge approved{% endblock %}
+
+{% block content %}
+<p class="text-muted" style="margin:0; font-family:'Segoe UI',Helvetica,Arial,sans-serif; font-size:15px; line-height:24px; color:#57605A; text-align:center;">
+  Hello{% if owner_first_name %} {{ owner_first_name }}{% endif %}, great news! Your verification review for <strong>{{ workspace_name }}</strong> has been approved. Your workspace now displays the <strong>{{ badge_label }}</strong> badge.
+</p>
+{% endblock %}
+
+{% block cta %}
+<tr>
+  <td class="px" align="center" style="padding:0 40px 24px 40px;">
+    <table role="presentation" class="btn" cellpadding="0" cellspacing="0" border="0">
+      <tr>
+        <td align="center" bgcolor="#234F3A" style="border-radius:10px; background-color:#234F3A;">
+          <a href="{{ workspaces_url }}" target="_blank"
+             style="display:inline-block; padding:14px 32px; font-family:'Segoe UI',Helvetica,Arial,sans-serif; font-size:15px; font-weight:600; line-height:20px; color:#FBFBF9; text-decoration:none; border-radius:10px;">
+            Open my workspaces
+          </a>
+        </td>
+      </tr>
+    </table>
+  </td>
+</tr>
+{% endblock %}

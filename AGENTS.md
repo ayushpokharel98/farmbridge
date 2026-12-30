@@ -45,7 +45,7 @@
 - **Language:** Mobile-first English UI with bilingual crop names (`"Tomato / गोलभेडा"`) for now. Defer full Nepali UI translation until core modules are complete.
 - **Build sequence:**
   1. Authentication & Account Management *(done)*
-  2. Farm & Buyer Profiles / Workspaces + PostGIS pins
+  2. Farm & Buyer Profiles / Workspaces + PostGIS pins *(done)*
   3. Produce Catalog & Ready-Stock Listings
   4. Multi-Item Orders & Counter-Offer Negotiation
   5. Real-Time 1-to-1 Chat & Notifications (Django Channels + Redis)

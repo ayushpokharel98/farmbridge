@@ -1,0 +1,13 @@
+Hello,
+
+{{ inviter_name }} has invited you to join "{{ workspace_name }}" ({{ workspace_type_label }}) on FarmBridge as a {{ role_label }}.
+
+Accept or decline this invitation using the link below:
+
+{{ invite_url }}
+
+This invitation expires on {{ expires_at|date:"F j, Y" }} and can only be used once with this email address.
+
+If you were not expecting this invitation, you can safely ignore this email.
+
+- The FarmBridge Team

@@ -38,7 +38,7 @@ export function GuestRoute({ children }: { children: ReactNode }) {
   }
 
   if (session?.isAuthenticated) {
-    return <Navigate to="/account" replace />
+    return <Navigate to="/workspaces" replace />
   }
 
   return <>{children}</>
@@ -51,5 +51,5 @@ export function HomeRedirect() {
     return <FullPageLoader />
   }
 
-  return <Navigate to={session?.isAuthenticated ? '/account' : '/login'} replace />
+  return <Navigate to={session?.isAuthenticated ? '/workspaces' : '/farms'} replace />
 }

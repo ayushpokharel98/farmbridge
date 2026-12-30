@@ -125,6 +125,7 @@ INSTALLED_APPS = [
     "apps.notifications",
     "apps.users",
     "apps.authentication",
+    "apps.workspaces",
 ]
 
 MIDDLEWARE = [
@@ -322,6 +323,10 @@ REST_FRAMEWORK = {
         ),
         "avatar_upload": os.environ.get("THROTTLE_AVATAR_UPLOAD", "10/hour"),
         "profile_update": os.environ.get("THROTTLE_PROFILE_UPDATE", "60/hour"),
+        "workspace_create": os.environ.get("THROTTLE_WORKSPACE_CREATE", "5/hour"),
+        "workspace_invite": os.environ.get("THROTTLE_WORKSPACE_INVITE", "20/hour"),
+        "workspace_media_upload": os.environ.get("THROTTLE_WORKSPACE_MEDIA_UPLOAD", "20/hour"),
+        "invitation_respond": os.environ.get("THROTTLE_INVITATION_RESPOND", "30/hour"),
     },
 }
 
@@ -360,6 +365,18 @@ RUSTFS_BUCKET = os.environ.get("RUSTFS_BUCKET", "farmbridge-media")
 RUSTFS_REGION = os.environ.get("RUSTFS_REGION", "us-east-1")
 AVATAR_PRESIGNED_URL_EXPIRY = int(os.environ.get("AVATAR_PRESIGNED_URL_EXPIRY", "300"))
 AVATAR_MAX_UPLOAD_BYTES = int(os.environ.get("AVATAR_MAX_UPLOAD_BYTES", str(5 * 1024 * 1024)))
+
+# Workspaces, invitations & verification settings
+WORKSPACE_INVITE_EXPIRY_DAYS = int(os.environ.get("WORKSPACE_INVITE_EXPIRY_DAYS", "7"))
+WORKSPACE_MAX_VERIFICATION_DOCS = int(os.environ.get("WORKSPACE_MAX_VERIFICATION_DOCS", "3"))
+WORKSPACE_VERIFICATION_DOC_MAX_BYTES = int(
+    os.environ.get("WORKSPACE_VERIFICATION_DOC_MAX_BYTES", str(10 * 1024 * 1024))
+)
+WORKSPACE_LOGO_MAX_BYTES = int(os.environ.get("WORKSPACE_LOGO_MAX_BYTES", str(5 * 1024 * 1024)))
+WORKSPACE_COVER_MAX_BYTES = int(os.environ.get("WORKSPACE_COVER_MAX_BYTES", str(5 * 1024 * 1024)))
+WORKSPACE_MEDIA_PRESIGNED_EXPIRY = int(
+    os.environ.get("WORKSPACE_MEDIA_PRESIGNED_EXPIRY", "300")
+)
 
 # -----------------------------------------------------------------------------
 # Internationalization & Static Files
@@ -429,6 +446,11 @@ LOGGING = {
             "propagate": False,
         },
         "apps.common": {
+            "handlers": ["console"],
+            "level": DJANGO_LOG_LEVEL,
+            "propagate": False,
+        },
+        "apps.workspaces": {
             "handlers": ["console"],
             "level": DJANGO_LOG_LEVEL,
             "propagate": False,

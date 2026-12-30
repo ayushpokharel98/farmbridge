@@ -1,0 +1,23 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+  <h1>Reject Verification</h1>
+  <p>Please provide a clear reason that will be emailed to the owner(s) of the following workspace(s):</p>
+  <ul>
+    {% for workspace in queryset %}
+      <li><strong>{{ workspace.name }}</strong> ({{ workspace.province }} / {{ workspace.district }})</li>
+    {% endfor %}
+  </ul>
+  <form method="post">
+    {% csrf_token %}
+    {% for obj in queryset %}
+      <input type="hidden" name="{{ action_checkbox_name }}" value="{{ obj.pk }}" />
+    {% endfor %}
+    <input type="hidden" name="action" value="reject_selected_verifications" />
+    <div style="margin: 16px 0;">
+      <label for="id_reason" style="display:block; font-weight:600; margin-bottom:6px;">Rejection reason (required)</label>
+      <textarea id="id_reason" name="reason" rows="4" cols="60" required placeholder="e.g. Uploaded citizenship photo is blurry; please resubmit a clear image."></textarea>
+    </div>
+    <input type="submit" name="apply" value="Reject & Notify Owner(s)" class="default" />
+    <a href="." class="button cancel-link" style="margin-left: 10px;">Cancel</a>
+  </form>
+{% endblock %}

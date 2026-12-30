@@ -1,0 +1,58 @@
+{% extends "account/email/base_email.html" %}
+
+{% block title %}Workspace invitation — FarmBridge{% endblock %}
+{% block preheader %}{{ inviter_name }} invited you to join {{ workspace_name }} on FarmBridge.{% endblock %}
+{% block heading %}You&rsquo;re invited!{% endblock %}
+
+{% block content %}
+<p class="text-muted" style="margin:0; font-family:'Segoe UI',Helvetica,Arial,sans-serif; font-size:15px; line-height:24px; color:#57605A; text-align:center;">
+  <strong>{{ inviter_name }}</strong> invited you to join <strong>{{ workspace_name }}</strong> ({{ workspace_type_label }}) as a <strong>{{ role_label }}</strong> on FarmBridge.
+</p>
+{% endblock %}
+
+{% block cta %}
+<tr>
+  <td class="px" align="center" style="padding:0 40px 24px 40px;">
+    <table role="presentation" class="btn" cellpadding="0" cellspacing="0" border="0">
+      <tr>
+        <td align="center" bgcolor="#234F3A" style="border-radius:10px; background-color:#234F3A;">
+          <a href="{{ invite_url }}" target="_blank"
+             style="display:inline-block; padding:14px 32px; font-family:'Segoe UI',Helvetica,Arial,sans-serif; font-size:15px; font-weight:600; line-height:20px; color:#FBFBF9; text-decoration:none; border-radius:10px;">
+            Review invitation
+          </a>
+        </td>
+      </tr>
+    </table>
+  </td>
+</tr>
+{% endblock %}
+
+{% block notice %}
+<tr>
+  <td class="px" style="padding:0 40px 20px 40px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+      <tr>
+        <td class="bg-box" style="background-color:#F7F6F2; border:1px solid #E4E0D6; border-radius:10px; padding:12px 16px;">
+          <p class="text-main" style="margin:0; font-family:'Segoe UI',Helvetica,Arial,sans-serif; font-size:13px; line-height:20px; color:#1C211E;">
+            <strong>Expires on {{ expires_at|date:"F j, Y" }}.</strong>
+            <span class="text-muted" style="color:#57605A;"> Sign in or create a FarmBridge account with this email address to respond.</span>
+          </p>
+        </td>
+      </tr>
+    </table>
+  </td>
+</tr>
+{% endblock %}
+
+{% block fallback %}
+<tr>
+  <td class="px" style="padding:0 40px 24px 40px;">
+    <p class="text-muted" style="margin:0 0 6px 0; font-family:'Segoe UI',Helvetica,Arial,sans-serif; font-size:12px; line-height:18px; color:#57605A;">
+      Button not working? Copy and paste this link into your browser:
+    </p>
+    <p style="margin:0; font-family:'Segoe UI',Helvetica,Arial,sans-serif; font-size:12px; line-height:18px; word-break:break-all;">
+      <a class="link" href="{{ invite_url }}" style="color:#234F3A; text-decoration:underline;">{{ invite_url }}</a>
+    </p>
+  </td>
+</tr>
+{% endblock %}

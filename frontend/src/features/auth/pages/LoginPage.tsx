@@ -20,7 +20,7 @@ export function LoginPage() {
 
   const sessionExpired = searchParams.get('expired') === '1'
   const resetSuccess = searchParams.get('reset') === '1'
-  const nextPath = searchParams.get('next') || '/account'
+  const nextPath = searchParams.get('next') || '/workspaces'
 
   const {
     register,
@@ -57,7 +57,7 @@ export function LoginPage() {
         return
       }
 
-      const safeNext = nextPath.startsWith('/') ? nextPath : '/account'
+      const safeNext = nextPath.startsWith('/') ? nextPath : '/workspaces'
       navigate(safeNext, { replace: true })
     } catch (error) {
       if (error instanceof ApiError) {
