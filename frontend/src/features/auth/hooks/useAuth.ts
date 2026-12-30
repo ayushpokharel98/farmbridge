@@ -88,8 +88,14 @@ export function useEmailVerificationInfo(key: string) {
 }
 
 export function useConfirmEmailVerification() {
+  const queryClient = useQueryClient()
   return useMutation({
     mutationFn: confirmEmailVerification,
+    onSuccess: (sessionState) => {
+      if (sessionState.isAuthenticated) {
+        queryClient.setQueryData(authKeys.session, sessionState)
+      }
+    },
   })
 }
 

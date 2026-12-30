@@ -415,3 +415,22 @@ class AllauthHeadlessFlowsTests(TestCase):
                 hit_429 = True
                 break
         self.assertTrue(hit_429, "Expected login endpoint to return HTTP 429 under brute force.")
+
+    def test_allauth_deferred_cryptography_submodules_loaded_for_rs256_jwt(self):
+        from allauth.core.internal import jwkkit
+        from allauth.core.internal.deferred import cryptography as deferred_crypto
+        from allauth.headless.tokens.strategies.jwt import internal as jwt_internal
+        from django.conf import settings
+
+        self.assertTrue(hasattr(deferred_crypto.hazmat.primitives, "serialization"))
+        self.assertTrue(hasattr(deferred_crypto.hazmat.primitives, "ciphers"))
+        self.assertTrue(hasattr(deferred_crypto.hazmat.primitives.asymmetric, "rsa"))
+        self.assertTrue(hasattr(deferred_crypto, "x509"))
+        self.assertTrue(hasattr(deferred_crypto.hazmat, "backends"))
+
+        jwk_dict, private_key = jwkkit.load_jwk_from_pem(settings.HEADLESS_JWT_PRIVATE_KEY)
+        self.assertEqual(jwk_dict["kty"], "RSA")
+        self.assertIsNotNone(private_key)
+
+        sid = jwt_internal.session_key_to_sid("test-session")
+        self.assertEqual(jwt_internal.session_key_from_sid(sid), "test-session")

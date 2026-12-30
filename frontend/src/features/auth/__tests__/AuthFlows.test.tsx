@@ -194,6 +194,39 @@ describe('Authentication pages', () => {
     expect(await screen.findByText('Login after reset')).toBeInTheDocument()
   })
 
+  it('renders email verified success state when confirmation completes unauthenticated', async () => {
+    vi.mocked(authApi.getEmailVerificationInfo).mockResolvedValueOnce({
+      email: 'verified@example.com',
+      user: {
+        id: '11111111-1111-1111-1111-111111111111',
+        display: 'Aarav Gurung',
+        email: 'verified@example.com',
+        first_name: 'Aarav',
+        last_name: 'Gurung',
+        account_status: 'active',
+        is_email_verified: false,
+        has_usable_password: true,
+      },
+    })
+    vi.mocked(authApi.confirmEmailVerification).mockResolvedValueOnce({
+      isAuthenticated: false,
+      user: null,
+      flows: [{ id: 'login' }],
+    })
+
+    renderWithRouter(
+      <Routes>
+        <Route path="/verify-email/:key" element={<VerifyEmailConfirmPage />} />
+      </Routes>,
+      ['/verify-email/valid-key'],
+    )
+
+    expect(await screen.findByText('Email verified')).toBeInTheDocument()
+    expect(screen.getByText(/verified@example.com/i)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /continue to sign in/i })).toBeInTheDocument()
+    expect(screen.queryByText(/verification failed/i)).not.toBeInTheDocument()
+  })
+
   it('handles invalid email verification confirmation states', async () => {
     vi.mocked(authApi.getEmailVerificationInfo).mockRejectedValueOnce(
       new ApiError({ message: 'Invalid or expired confirmation key.', status: 400 }),

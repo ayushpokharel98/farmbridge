@@ -13,6 +13,7 @@ export function VerifyEmailConfirmPage() {
   const infoQuery = useEmailVerificationInfo(decodedKey)
   const confirmMutation = useConfirmEmailVerification()
   const [status, setStatus] = useState<'idle' | 'confirmed' | 'error'>('idle')
+  const [isAuthenticated, setIsAuthenticated] = useState(false)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const confirmedEmail = infoQuery.data?.email
   const hasTriggeredRef = useRef(false)
@@ -22,7 +23,10 @@ export function VerifyEmailConfirmPage() {
     hasTriggeredRef.current = true
     confirmMutation
       .mutateAsync(decodedKey)
-      .then(() => setStatus('confirmed'))
+      .then((sessionState) => {
+        setIsAuthenticated(Boolean(sessionState?.isAuthenticated))
+        setStatus('confirmed')
+      })
       .catch((error) => {
         setErrorMessage(normalizeApiError(error).message)
         setStatus('error')
@@ -72,16 +76,20 @@ export function VerifyEmailConfirmPage() {
             <p className="text-sm text-muted-foreground">
               {confirmedEmail ? (
                 <>
-                  <strong>{confirmedEmail}</strong> has been verified. You can now sign in
-                  and complete your profile.
+                  <strong>{confirmedEmail}</strong> has been verified.{' '}
+                  {isAuthenticated
+                    ? 'You can now continue to your account.'
+                    : 'You can now sign in and complete your profile.'}
                 </>
+              ) : isAuthenticated ? (
+                'Your email address has been verified. You can now continue to your account.'
               ) : (
                 'Your email address has been verified. You can now sign in to FarmBridge.'
               )}
             </p>
-            <Link to="/login" className="block">
+            <Link to={isAuthenticated ? '/account' : '/login'} className="block">
               <Button size="lg" className="w-full">
-                Continue to sign in
+                {isAuthenticated ? 'Continue to your account' : 'Continue to sign in'}
               </Button>
             </Link>
           </>

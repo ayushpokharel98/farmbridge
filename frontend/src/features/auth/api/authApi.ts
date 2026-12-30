@@ -5,6 +5,7 @@ import {
   getRefreshToken,
   setAccessToken,
   setRefreshToken,
+  setSessionToken,
 } from '../../../lib/http/tokenStorage'
 import type {
   AllauthResponse,
@@ -23,6 +24,16 @@ function toSessionState(payload: AllauthResponse<AuthSessionData>): SessionState
     user: payload.data?.user ?? null,
     flows: payload.data?.flows ?? [],
   }
+}
+
+function isUnauthenticatedAuthResponse(error: unknown): error is ApiError {
+  return (
+    error instanceof ApiError &&
+    error.status === 401 &&
+    !error.isAuthenticated &&
+    error.codes.length === 0 &&
+    Object.keys(error.fieldErrors).length === 0
+  )
 }
 
 export async function bootstrapSession(): Promise<SessionState> {
@@ -129,7 +140,7 @@ export async function login(payload: LoginPayload): Promise<SessionState> {
     }
 
     return toSessionState(response)
-  } catch (error) {
+  } catch (error) {  
     // Do not retain stray refresh preference on failed login.
     if (error instanceof ApiError && error.status === 401) {
       const pendingVerify = error.flows.some(
@@ -150,6 +161,10 @@ export async function logout(): Promise<void> {
       url: `${AUTH_BASE}/auth/session`,
       _skipAuthRefresh: true,
     })
+  } catch (error) {
+    if (!(error instanceof ApiError && (error.status === 401 || error.status === 410))) {
+      throw error
+    }
   } finally {
     clearAllTokens()
   }
@@ -166,13 +181,27 @@ export async function getEmailVerificationInfo(key: string): Promise<VerifyEmail
 }
 
 export async function confirmEmailVerification(key: string): Promise<SessionState> {
-  const response = await apiRequest<AllauthResponse<AuthSessionData>>({
-    method: 'POST',
-    url: `${AUTH_BASE}/auth/email/verify`,
-    data: { key },
-    _skipAuthRefresh: true,
-  })
-  return toSessionState(response)
+  try {
+    const response = await apiRequest<AllauthResponse<AuthSessionData>>({
+      method: 'POST',
+      url: `${AUTH_BASE}/auth/email/verify`,
+      data: { key },
+      _skipAuthRefresh: true,
+    })
+    return toSessionState(response)
+  } catch (error) {
+    // Under allauth Headless, successful link verification returns 401 AuthenticationResponse
+    // when the user is not automatically signed in. Invalid/expired keys return 400.
+    if (isUnauthenticatedAuthResponse(error)) {
+      setSessionToken(null)
+      return {
+        isAuthenticated: false,
+        user: null,
+        flows: error.flows,
+      }
+    }
+    throw error
+  }
 }
 
 export async function resendVerificationEmail(email: string): Promise<{ detail: string }> {
@@ -209,12 +238,19 @@ export async function confirmPasswordReset(payload: {
   key: string
   password: string
 }): Promise<void> {
-  await apiRequest({
-    method: 'POST',
-    url: `${AUTH_BASE}/auth/password/reset`,
-    data: payload,
-    _skipAuthRefresh: true,
-  })
+  try {
+    await apiRequest({
+      method: 'POST',
+      url: `${AUTH_BASE}/auth/password/reset`,
+      data: payload,
+      _skipAuthRefresh: true,
+    })
+  } catch (error) {
+    // Successful password reset leaves the user signed out and responds 401 AuthenticationResponse.
+    if (!isUnauthenticatedAuthResponse(error)) {
+      throw error
+    }
+  }
   clearAllTokens()
 }
 

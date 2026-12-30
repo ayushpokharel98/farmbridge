@@ -5,6 +5,17 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
+# Pre-import submodules referenced by allauth.core.internal.deferred.LazyModule.
+# Without this, PyJWT's partial cryptography imports expose hazmat.primitives
+# without sibling submodules like serialization/ciphers, breaking RS256 login.
+import cryptography.hazmat.backends  # noqa: F401
+import cryptography.hazmat.primitives.asymmetric.rsa  # noqa: F401
+import cryptography.hazmat.primitives.ciphers  # noqa: F401
+import cryptography.hazmat.primitives.serialization  # noqa: F401
+import cryptography.x509  # noqa: F401
+import jwt  # noqa: F401
+import jwt.algorithms  # noqa: F401
+import jwt.exceptions  # noqa: F401
 from django.core.exceptions import ImproperlyConfigured
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
