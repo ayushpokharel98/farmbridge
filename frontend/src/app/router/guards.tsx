@@ -3,7 +3,7 @@ import { Navigate, useLocation } from 'react-router'
 import { Loader2 } from 'lucide-react'
 import { useSession } from '../../features/auth/hooks/useAuth'
 
-function FullPageLoader() {
+export function FullPageLoader() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background text-foreground">
       <div className="flex flex-col items-center gap-3">
@@ -51,5 +51,5 @@ export function HomeRedirect() {
     return <FullPageLoader />
   }
 
-  return <Navigate to={session?.isAuthenticated ? '/workspaces' : '/farms'} replace />
+  return <Navigate to={session?.isAuthenticated ? '/workspaces' : '/marketplace'} replace />
 }

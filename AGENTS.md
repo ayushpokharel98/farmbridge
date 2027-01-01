@@ -46,7 +46,7 @@
 - **Build sequence:**
   1. Authentication & Account Management *(done)*
   2. Farm & Buyer Profiles / Workspaces + PostGIS pins *(done)*
-  3. Produce Catalog & Ready-Stock Listings
+  3. Produce Catalog & Ready-Stock Listings *(done)*
   4. Multi-Item Orders & Counter-Offer Negotiation
   5. Real-Time 1-to-1 Chat & Notifications (Django Channels + Redis)
   6. Completed-Order Reviews & Dashboards

@@ -7,10 +7,13 @@ import { Alert } from '../../../components/ui/Alert'
 import { normalizeApiError } from '../../../lib/http/errors'
 import { usePublicFarm } from '../hooks/useWorkspaces'
 import { VerificationBadge } from '../components/VerificationBadge'
+import { usePublicListings } from '../../catalog/hooks/useCatalog'
+import { ListingCard } from '../../catalog/components/ListingCard'
 
 export function FarmStorefrontPage() {
   const { slug = '' } = useParams<{ slug: string }>()
   const farmQuery = usePublicFarm(slug)
+  const listingsQuery = usePublicListings({ farm: slug })
 
   return (
     <AppShell>
@@ -107,18 +110,38 @@ export function FarmStorefrontPage() {
             </Card>
 
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-              <Card className="p-6 lg:col-span-7 space-y-3">
-                <h2 className="text-base font-semibold text-foreground">Ready-stock produce</h2>
-                <div className="rounded-xl border border-dashed border-border bg-surface-secondary/60 p-8 text-center">
-                  <Sprout className="mx-auto h-8 w-8 text-muted-foreground" aria-hidden="true" />
-                  <p className="mt-2 text-sm font-medium text-foreground">
-                    Produce listings coming in Phase 3
-                  </p>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    Soon {farmQuery.data.name} will showcase harvested crops, NPR pricing, and
-                    available quantities right here.
-                  </p>
+              <Card className="p-6 lg:col-span-7 space-y-4">
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="text-base font-semibold text-foreground">Ready-stock produce</h2>
+                  <Link
+                    to="/marketplace"
+                    className="text-xs font-medium text-primary hover:underline"
+                  >
+                    Browse marketplace
+                  </Link>
                 </div>
+
+                {listingsQuery.isLoading ? (
+                  <div className="flex items-center justify-center p-8">
+                    <Loader2 className="h-5 w-5 animate-spin text-primary" aria-hidden="true" />
+                  </div>
+                ) : listingsQuery.data && listingsQuery.data.results.length > 0 ? (
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    {listingsQuery.data.results.map((listing) => (
+                      <ListingCard key={listing.id} listing={listing} hideFarmRow />
+                    ))}
+                  </div>
+                ) : (
+                  <div className="rounded-xl border border-dashed border-border bg-surface-secondary/60 p-8 text-center">
+                    <Sprout className="mx-auto h-8 w-8 text-muted-foreground" aria-hidden="true" />
+                    <p className="mt-2 text-sm font-medium text-foreground">
+                      No active produce listings right now
+                    </p>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      Check back soon when {farmQuery.data.name} harvests fresh stock.
+                    </p>
+                  </div>
+                )}
               </Card>
 
               <Card className="p-6 lg:col-span-5 space-y-3">

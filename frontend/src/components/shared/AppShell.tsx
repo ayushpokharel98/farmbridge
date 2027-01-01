@@ -1,6 +1,6 @@
 import { type ReactNode } from 'react'
 import { Link, NavLink } from 'react-router'
-import { Briefcase, LogOut, Sprout, User } from 'lucide-react'
+import { Briefcase, LogOut, ShoppingBasket, Sprout, User } from 'lucide-react'
 import { BrandLogo } from './BrandLogo'
 import { ThemeToggle } from './ThemeToggle'
 import { Button } from '../ui/Button'
@@ -31,13 +31,17 @@ export function AppShell({ children }: AppShellProps) {
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
           <div className="flex items-center gap-4 sm:gap-6">
             <Link
-              to={isAuthenticated ? '/workspaces' : '/farms'}
+              to={isAuthenticated ? '/workspaces' : '/marketplace'}
               className="rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <BrandLogo />
             </Link>
 
             <nav className="hidden items-center gap-1 sm:flex" aria-label="Main navigation">
+              <NavLink to="/marketplace" className={({ isActive }) => navItemClass(isActive)}>
+                <ShoppingBasket className="h-4 w-4" aria-hidden="true" />
+                Marketplace
+              </NavLink>
               <NavLink to="/farms" className={({ isActive }) => navItemClass(isActive)}>
                 <Sprout className="h-4 w-4" aria-hidden="true" />
                 Farms
@@ -92,6 +96,10 @@ export function AppShell({ children }: AppShellProps) {
           className="flex items-center gap-1 overflow-x-auto border-t border-divider px-4 py-2 sm:hidden"
           aria-label="Mobile navigation"
         >
+          <NavLink to="/marketplace" className={({ isActive }) => navItemClass(isActive)}>
+            <ShoppingBasket className="h-4 w-4" aria-hidden="true" />
+            Marketplace
+          </NavLink>
           <NavLink to="/farms" className={({ isActive }) => navItemClass(isActive)}>
             <Sprout className="h-4 w-4" aria-hidden="true" />
             Farms

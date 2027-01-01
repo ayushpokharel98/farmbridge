@@ -181,6 +181,13 @@ export function WorkspacesHubPage() {
                             />
                           </div>
                         </Link>
+                        <Link
+                          to={`/workspaces/farms/${farm.id}?tab=listings`}
+                          className="mt-1.5 inline-flex items-center gap-1 px-1 text-xs font-medium text-primary hover:underline"
+                        >
+                          Manage produce listings
+                          <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                        </Link>
                       </li>
                     ))}
                   </ul>

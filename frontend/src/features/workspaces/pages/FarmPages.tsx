@@ -1,8 +1,16 @@
 import { useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
 import { useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { ArrowLeft, ExternalLink, Loader2, Shield, Sprout, Users } from 'lucide-react'
+import {
+  ArrowLeft,
+  ExternalLink,
+  Loader2,
+  Shield,
+  ShoppingBasket,
+  Sprout,
+  Users,
+} from 'lucide-react'
 import { AppShell } from '../../../components/shared/AppShell'
 import { LocationPicker } from '../../../components/shared/map/LocationPicker'
 import { Card } from '../../../components/ui/Primitives'
@@ -26,6 +34,7 @@ import { VerificationBadge } from '../components/VerificationBadge'
 import { WorkspaceMediaUploader } from '../components/WorkspaceMediaUploader'
 import { TeamMembersSection } from '../components/TeamMembersSection'
 import { VerificationDocumentsSection } from '../components/VerificationDocumentsSection'
+import { FarmListingsSection } from '../../catalog/components/FarmListingsSection'
 import type { FarmWorkspace } from '../types/workspace.types'
 
 function FarmDetailsForm({
@@ -267,15 +276,19 @@ export function CreateFarmPage() {
 
 export function FarmManagePage() {
   const { id = '' } = useParams<{ id: string }>()
+  const [searchParams, setSearchParams] = useSearchParams()
   const farmQuery = useFarmManage(id)
   const updateMutation = useUpdateFarm(id)
-  const [tab, setTab] = useState<'overview' | 'team' | 'verification'>('overview')
+  const rawTab = searchParams.get('tab')
+  const tab: 'overview' | 'listings' | 'team' | 'verification' =
+    rawTab === 'listings' || rawTab === 'team' || rawTab === 'verification' ? rawTab : 'overview'
   const [feedback, setFeedback] = useState<{ variant: 'success' | 'error'; message: string } | null>(
     null,
   )
 
   const tabs = [
     { id: 'overview' as const, label: 'Overview & Location', Icon: Sprout },
+    { id: 'listings' as const, label: 'Produce Listings', Icon: ShoppingBasket },
     { id: 'team' as const, label: 'Team & Invites', Icon: Users },
     { id: 'verification' as const, label: 'Verification', Icon: Shield },
   ]
@@ -332,7 +345,7 @@ export function FarmManagePage() {
                   role="tab"
                   type="button"
                   aria-selected={tab === tabId}
-                  onClick={() => setTab(tabId)}
+                  onClick={() => setSearchParams(tabId === 'overview' ? {} : { tab: tabId })}
                   className={`inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
                     tab === tabId
                       ? 'bg-card text-foreground shadow-xs'
@@ -386,6 +399,13 @@ export function FarmManagePage() {
                     }}
                   />
                 </div>
+              )}
+
+              {tab === 'listings' && (
+                <FarmListingsSection
+                  farmId={farmQuery.data.id}
+                  myRole={farmQuery.data.my_role}
+                />
               )}
 
               {tab === 'team' && (

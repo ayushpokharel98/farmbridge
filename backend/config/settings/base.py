@@ -126,6 +126,7 @@ INSTALLED_APPS = [
     "apps.users",
     "apps.authentication",
     "apps.workspaces",
+    "apps.catalog",
 ]
 
 MIDDLEWARE = [
@@ -327,6 +328,8 @@ REST_FRAMEWORK = {
         "workspace_invite": os.environ.get("THROTTLE_WORKSPACE_INVITE", "20/hour"),
         "workspace_media_upload": os.environ.get("THROTTLE_WORKSPACE_MEDIA_UPLOAD", "20/hour"),
         "invitation_respond": os.environ.get("THROTTLE_INVITATION_RESPOND", "30/hour"),
+        "catalog_listing_create": os.environ.get("THROTTLE_CATALOG_LISTING_CREATE", "30/hour"),
+        "catalog_photo_upload": os.environ.get("THROTTLE_CATALOG_PHOTO_UPLOAD", "60/hour"),
     },
 }
 
@@ -376,6 +379,15 @@ WORKSPACE_LOGO_MAX_BYTES = int(os.environ.get("WORKSPACE_LOGO_MAX_BYTES", str(5 
 WORKSPACE_COVER_MAX_BYTES = int(os.environ.get("WORKSPACE_COVER_MAX_BYTES", str(5 * 1024 * 1024)))
 WORKSPACE_MEDIA_PRESIGNED_EXPIRY = int(
     os.environ.get("WORKSPACE_MEDIA_PRESIGNED_EXPIRY", "300")
+)
+
+# Produce catalog settings
+CATALOG_MAX_LISTING_PHOTOS = int(os.environ.get("CATALOG_MAX_LISTING_PHOTOS", "5"))
+CATALOG_LISTING_PHOTO_MAX_BYTES = int(
+    os.environ.get("CATALOG_LISTING_PHOTO_MAX_BYTES", str(5 * 1024 * 1024))
+)
+CATALOG_MEDIA_PRESIGNED_EXPIRY = int(
+    os.environ.get("CATALOG_MEDIA_PRESIGNED_EXPIRY", "300")
 )
 
 # -----------------------------------------------------------------------------
@@ -451,6 +463,11 @@ LOGGING = {
             "propagate": False,
         },
         "apps.workspaces": {
+            "handlers": ["console"],
+            "level": DJANGO_LOG_LEVEL,
+            "propagate": False,
+        },
+        "apps.catalog": {
             "handlers": ["console"],
             "level": DJANGO_LOG_LEVEL,
             "propagate": False,

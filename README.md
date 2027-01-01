@@ -2,7 +2,7 @@
 
 **FarmBridge** is a B2B agricultural marketplace for Nepal, starting in Pokhara (Gandaki Province).
 
-This repository now includes the production-grade **authentication and account management foundation** (`django-allauth[headless]`, App client with RS256 JWTs, custom email-only identity, personal profiles, Redis-backed rate limiting, Celery async email delivery, RustFS storage) and **Phase 2: Farm & Buyer Workspaces with PostGIS pins** (Farm & Business Buyer workspaces, Individual Buyer profiles, team memberships & email invitations, private image-only verification badges reviewed in Django Admin, and a public Pokhara farms directory with Leaflet / OpenStreetMap).
+This repository includes **Phase 1: Authentication & Account Management** (`django-allauth[headless]`, RS256 JWTs, custom email-only identity, Redis rate limits, Celery async emails), **Phase 2: Farm & Buyer Workspaces with PostGIS pins** (Farm/Business Buyer workspaces, Individual Buyer profiles, team invitations, image-only verification badges, public Pokhara farms directory), and **Phase 3: Produce Catalog & Ready-Stock Listings** (bilingual English/Nepali crop taxonomy, ready-stock listings, private RustFS multi-photo pipeline, and public `/marketplace` discovery with Leaflet maps).
 
 ## Technology Stack
 
@@ -33,7 +33,8 @@ farmbridge/
 │   │   ├── notifications/   # Decoupled email sender + idempotent Celery delivery task
 │   │   ├── users/           # CustomUser (UUID, email-only), Profile, selectors, services, DRF API
 │   │   ├── authentication/  # Allauth adapters, signup form, permissions, throttles, signals
-│   │   └── workspaces/      # Farm/Business workspaces, Individual Buyer, PostGIS, invites, verification
+│   │   ├── workspaces/      # Farm/Business workspaces, Individual Buyer, PostGIS, invites, verification
+│   │   └── catalog/         # Bilingual taxonomy, seed command, ready-stock listings, RustFS photos
 │   ├── templates/
 │   │   ├── account/email/   # Branded HTML + plain-text auth email templates
 │   │   └── workspaces/email/ # Branded invitation & verification email templates
@@ -48,7 +49,8 @@ farmbridge/
 │   │   ├── features/
 │   │   │   ├── auth/        # Allauth Headless API, schemas, hooks, pages, modals
 │   │   │   ├── profile/     # Profile API, Nepal locations, avatar uploader, account settings
-│   │   │   └── workspaces/  # Public farms directory, storefronts, workspace hub, team & verification
+│   │   │   ├── workspaces/  # Public farms directory, storefronts, workspace hub, team & verification
+│   │   │   └── catalog/     # Public /marketplace, listing detail, map view, farmer listing CRUD & photos
 │   │   ├── lib/http/        # Axios client, tokenStorage, single-flight refresh, error normalizer
 │   │   ├── styles/          # Limestone & Cypress / Loam & Pine design tokens
 │   │   └── test/            # Vitest setup
@@ -59,7 +61,8 @@ farmbridge/
 │   ├── README.md
 │   ├── AUTHENTICATION.md
 │   ├── API_AUTH.md
-│   └── WORKSPACES.md
+│   ├── WORKSPACES.md
+│   └── CATALOG.md
 ├── infrastructure/rustfs/README.md
 ├── .env.example
 └── docker-compose.yml
@@ -94,6 +97,7 @@ docker compose logs -f backend celery
 
 ```powershell
 docker compose exec backend python manage.py migrate
+docker compose exec backend python manage.py seed_catalog
 docker compose exec backend python manage.py createsuperuser
 ```
 
@@ -132,4 +136,5 @@ npm --prefix frontend run build
 - [docs/AUTHENTICATION.md](docs/AUTHENTICATION.md) — Identity architecture, RS256 JWT strategy, async email delivery, rate limits, RustFS avatars, and production deployment checklist.
 - [docs/API_AUTH.md](docs/API_AUTH.md) — Authentication & profile endpoint reference, error normalization, and throttling.
 - [docs/WORKSPACES.md](docs/WORKSPACES.md) — Phase 2 Farm & Buyer Workspaces, PostGIS pin conventions, ownership caps, invitations, verification workflow, and privacy controls.
+- [docs/CATALOG.md](docs/CATALOG.md) — Phase 3 Produce Catalog, bilingual crop seeding, ready-stock invariants, PostGIS radius search, and listing photo management.
 - [infrastructure/rustfs/README.md](infrastructure/rustfs/README.md) — RustFS bucket setup and endpoints.
